@@ -28,22 +28,23 @@
         </li>
         <li class="nav-item">
           <a class="nav-link" routerLink="/editor" routerLinkActive="active">
-            <i class="ion-compose"></i>&nbsp;New Post
+            <cdt-icon [name]="Icon.SquarePen" />&nbsp;New Post
           </a>
         </li>
         <li class="nav-item">
           <a class="nav-link" routerLink="/settings" routerLinkActive="active">
-            <i class="ion-gear-a"></i>&nbsp;Settings
+            <cdt-icon [name]="Icon.Settings" />&nbsp;Settings
           </a>
         </li>
         <li class="nav-item">
           <a
             data-testid="loggedin-user"
-            class="nav-link"
+            class="nav-link nav-link-user"
             [routerLink]="['/profile', user().username]"
             routerLinkActive="active"
           >
-            {{ user().username }}
+            <cdt-avatar [src]="user().image" [username]="user().username" size="sm" />
+            <span class="nav-link-user-name">{{ user().username }}</span>
           </a>
         </li>
       </ul>
